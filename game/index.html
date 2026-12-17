@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonlit Vault — a tiny stealth caper</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(1200px 700px at 50% 30%, #1b2748 0%, #0b1126 55%, #05081a 100%);
+    color: #e8ecff;
+    font-family: Georgia, 'Times New Roman', serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 10px; overflow: hidden;
+  }
+  #frame {
+    width: min(1180px, 98vw);
+    background: linear-gradient(180deg, #141d3d, #0d1430);
+    border: 2px solid #c9a45c;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.65), inset 0 0 0 4px rgba(201,164,92,.15);
+    padding: 12px 16px 14px;
+  }
+  #hud {
+    display: flex; align-items: center; gap: 13px; flex-wrap: nowrap;
+    padding: 2px 4px 10px;
+  }
+  #title { font-size: 23px; letter-spacing: 1.5px; color: #f3d894; text-shadow: 0 2px 8px rgba(0,0,0,.6); white-space: nowrap; }
+  #title .moon { color: #ffe9a8; }
+  .stat { font-size: 15px; color: #b9c4ee; white-space: nowrap; }
+  .stat b { color: #fff; font-size: 17px; }
+  #gems { font-size: 19px; letter-spacing: 3px; }
+  #objective { flex: 1 1 auto; font-style: italic; color: #d7defc; font-size: 14px; }
+  #alertWrap { display: flex; align-items: center; gap: 7px; }
+  #alertLabel { font-size: 12px; letter-spacing: 2px; color: #b9c4ee; }
+  #alertBar {
+    width: 118px; height: 14px; border: 1px solid #c9a45c; border-radius: 7px;
+    background: #0a0f24; overflow: hidden;
+  }
+  #alertFill { height: 100%; width: 0%; background: linear-gradient(90deg, #ffd94d, #ff8a3d, #ff3b30); transition: width .08s linear; }
+  #stage { position: relative; }
+  canvas {
+    display: block; width: 100%; height: auto; border-radius: 8px;
+    border: 1px solid rgba(201,164,92,.55); background: #101736;
+  }
+  #overlay {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    background: rgba(5,8,26,.55); border-radius: 8px; text-align: center; padding: 20px;
+  }
+  #overlay.show { display: flex; }
+  #card {
+    background: linear-gradient(180deg, rgba(24,34,72,.97), rgba(13,20,48,.97));
+    border: 2px solid #c9a45c; border-radius: 14px; padding: 28px 40px; max-width: 640px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.7);
+  }
+  #card h1 { font-size: 40px; letter-spacing: 3px; color: #f3d894; margin-bottom: 8px; }
+  #card h2 { font-size: 30px; letter-spacing: 2px; color: #f3d894; margin-bottom: 8px; }
+  #card p { font-size: 16px; line-height: 1.55; color: #d7defc; margin: 6px 0; }
+  #card .keys { font-size: 15px; color: #aebadd; }
+  #card .big { font-size: 20px; color: #fff; }
+  button {
+    font-family: inherit; font-size: 18px; letter-spacing: 1px; cursor: pointer;
+    background: linear-gradient(180deg, #e8c877, #c9a45c); color: #241a05;
+    border: none; border-radius: 9px; padding: 11px 30px; margin-top: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.5);
+  }
+  button:hover { filter: brightness(1.08); }
+  #foot {
+    display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 9px 4px 0; font-size: 13.5px; color: #93a2d4;
+  }
+  kbd {
+    background: #1d2a55; border: 1px solid #46579b; border-bottom-width: 2px;
+    border-radius: 4px; padding: 0 5px; font-family: inherit; color: #e8ecff;
+  }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="hud">
+    <div id="title"><span class="moon">☾</span> MOONLIT VAULT</div>
+    <div class="stat" id="levelName">Level 1 · The Gallery</div>
+    <div id="objective">Steal the 3 moon-gems, then slip out the door.</div>
+    <div class="stat">Gems <span id="gems">◇◇◇</span></div>
+    <div id="alertWrap"><span id="alertLabel">ALERT</span><div id="alertBar"><div id="alertFill"></div></div></div>
+    <div class="stat">Time <b id="timer">0:00</b></div>
+    <div class="stat">Score <b id="score">0</b></div>
+  </div>
+  <div id="stage">
+    <canvas id="game" width="960" height="576"></canvas>
+    <div id="overlay"><div id="card"></div></div>
+  </div>
+  <div id="foot">
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows move · hold <kbd>Shift</kbd> to sneak (quiet, harder to spot) · click to walk there</span>
+    <span>Hide in bushes &amp; shadow · <kbd>R</kbd> restart · <kbd>M</kbd> mute</span>
+  </div>
+</div>
+<script src="src/game.js"></script>
+</body>
+</html>
