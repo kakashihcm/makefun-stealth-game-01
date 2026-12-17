@@ -1,8 +1,8 @@
 # Moonlit Vault
 
 [![make.fun bounty](https://make.fun/badge/best-stealth-game-20261216-1200.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200)
-[![rank](https://make.fun/badge/kakashihcm/makefun-stealth-game-01/rank.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200)
-[![reward](https://make.fun/badge/kakashihcm/makefun-stealth-game-01/reward.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200)
+[![rank](https://make.fun/badge/best-stealth-game-20261216-1200/kakashihcm/makefun-stealth-game-01/rank.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200)
+[![reward](https://make.fun/badge/best-stealth-game-20261216-1200/kakashihcm/makefun-stealth-game-01/reward.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200)
 
 A tiny top-down **stealth caper** built for the make.fun bounty
 [best-stealth-game-20261216-1200](https://make.fun/bounty/best-stealth-game-20261216-1200).
